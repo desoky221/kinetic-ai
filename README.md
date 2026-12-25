@@ -1,30 +1,29 @@
-# Kinetic AI: AI Running Performance Director
+# Kinetic AI: a Running Coach
 
 **Live:** https://kineticai.run
 
-An AI coach for runners. It builds training plans, tracks workouts and runs daily readiness check-ins. Every suggestion is checked against injury-safety rules first, and the runner reviews it before anything is applied.
+An app for runners. It builds training plans, tracks workouts and asks how ready the runner is each day. Injury-safety rules check a suggestion before the runner sees it. The pictures show a demo runner.
 
-![Landing page](images/screenshot-1.png)
+![Landing page](images/landing.png)
 
 <p>
-  <img src="images/screenshot-2.png" width="32%" alt="Home: readiness and today's run">
-  <img src="images/screenshot-3.png" width="32%" alt="AI Coach chat">
+  <img src="images/home.png" width="32%" alt="Home: goal, today's run and readiness">
+  <img src="images/training.png" width="32%" alt="Training plan">
+  <img src="images/coach.png" width="32%" alt="Coach chat">
 </p>
 
-## Features
-- AI-generated training plans that adapt to readiness, sleep and fatigue
-- AI Coach chat, workout tracking and readiness check-ins
-- Safety layer: injury and contraindication rules checked before any recommendation
-- Web app plus iOS/Android app (Expo), community features, first-run tour
-
 ## My role: security
-- Ran the security audit, including an **OWASP ZAP** scan, and fixed the findings
-- Wrote **cross-user access (IDOR)** and **mass-assignment** tests: user B can't read, change or delete user A's data, and request fields can't set server-owned values
-- Hardened auth: a password reset ends all sessions, and reset and refresh tokens are stored hashed
-- Resolved client IPs through a trusted proxy, checked uploaded files by their real content type, and hid API docs and debug logs in production
-- Added secret scanning (gitleaks), a weekly dependency audit, and signed OTA update support
+A teammate leads the project and wrote most of it. My part is security review and fixes:
+
+- **Scans and audits:** OWASP ZAP, code scanners, and a review of what somebody can read in the built app. Findings were written down and followed up
+- **Access tests:** user B can't read, change or delete user A's data, and a request can't set fields that belong to the server
+- **Sign-in:** a password reset ends all sessions, and reset and refresh tokens are stored as hashes
+- **Privacy:** the location is removed from uploaded photos (December 2026), and error answers no longer repeat what the user sent
+- **Release:** no debug logs in the released app, no public API description, GitHub Actions pinned to exact versions, a weekly check of dependencies
+- I also built the first-run tour of the app
+- In review: a further set of fixes for sign-in, privacy and correct counting
 
 ## Tech stack
-Python · FastAPI · React · Expo (React Native) · Docker · AWS App Runner · pytest · OWASP ZAP · Semgrep · Bandit
+Python · FastAPI · React · Expo (React Native) · AWS · pytest · OWASP ZAP · Semgrep · Bandit
 
-> **Source code is private** (client/team project). This page shows what was built and the result. Happy to walk through the code and architecture in an interview.
+> **The source code is private** (client or team project). This page shows what was built and my part in it. I am happy to walk through the design and the decisions in an interview.
